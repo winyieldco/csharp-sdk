@@ -166,6 +166,8 @@ public partial class SandboxClient : ISandboxClient
             {
                 switch (response.StatusCode)
                 {
+                    case 400:
+                        throw new BadRequestError(JsonUtils.Deserialize<object>(responseBody));
                     case 404:
                         throw new NotFoundError(JsonUtils.Deserialize<object>(responseBody));
                     case 422:
@@ -289,7 +291,7 @@ public partial class SandboxClient : ISandboxClient
     }
 
     /// <summary>
-    /// Update the status of a specific loan using its unique loan ID.
+    /// Update the status of a specific loan using its unique loan ID. Moving a loan to sold, restructured or default needs its sale, restructure or default date in the same request.
     /// </summary>
     /// <example><code>
     /// await client.Sandbox.UpdateLoanAsync(new LoanUpdateSandbox { LoanId = "loan_id" });

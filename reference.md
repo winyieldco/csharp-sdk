@@ -1189,7 +1189,7 @@ await client.Sandbox.UpdateClientAsync(new ClientUpdateSandbox { ClientId = "cli
 <dl>
 <dd>
 
-Update the status of a specific loan using its unique loan ID.
+Update the status of a specific loan using its unique loan ID. Moving a loan to sold, restructured or default needs its sale, restructure or default date in the same request.
 </dd>
 </dl>
 </dd>

@@ -81,7 +81,14 @@ public class UpdateLoanTest : BaseMockServerTest
             );
 
         var response = await Client.Sandbox.UpdateLoanAsync(
-            new LoanUpdateSandbox { LoanId = "loan_id", Status = null }
+            new LoanUpdateSandbox
+            {
+                LoanId = "loan_id",
+                Status = null,
+                SoldAt = null,
+                RestructuredAt = null,
+                DefaultedAt = null,
+            }
         );
         JsonAssert.AreEqual(response, mockResponse);
     }
