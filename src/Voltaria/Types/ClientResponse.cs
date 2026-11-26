@@ -77,6 +77,18 @@ public record ClientResponse : IJsonOnDeserialized
     [JsonPropertyName("data")]
     public Dictionary<string, object?>? Data { get; set; }
 
+    /// <summary>
+    /// Whether this client's partner has a configured client portal
+    /// </summary>
+    [JsonPropertyName("has_client_portal")]
+    public bool? HasClientPortal { get; set; }
+
+    /// <summary>
+    /// Total number of onboarding links created for this client
+    /// </summary>
+    [JsonPropertyName("onboarding_links_count")]
+    public int? OnboardingLinksCount { get; set; }
+
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();
 

@@ -51,7 +51,9 @@ public class ListOnboardingClientsTest : BaseMockServerTest
                     "data": {
                       "key": "value"
                     }
-                  }
+                  },
+                  "has_client_portal": true,
+                  "onboarding_links_count": 1
                 },
                 {
                   "id": "id",
@@ -89,7 +91,9 @@ public class ListOnboardingClientsTest : BaseMockServerTest
                     "data": {
                       "key": "value"
                     }
-                  }
+                  },
+                  "has_client_portal": true,
+                  "onboarding_links_count": 1
                 }
               ],
               "page": 1,
@@ -152,7 +156,9 @@ public class ListOnboardingClientsTest : BaseMockServerTest
                   ],
                   "data": {
                     "key": "value"
-                  }
+                  },
+                  "has_client_portal": true,
+                  "onboarding_links_count": 2
                 }
               ],
               "page": 1,

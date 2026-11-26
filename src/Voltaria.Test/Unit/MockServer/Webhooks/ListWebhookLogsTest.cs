@@ -100,9 +100,9 @@ public class ListWebhookLogsTest : BaseMockServerTest
                       "updated_at": "2023-05-01T10:00:00Z"
                     },
                     "event_type": "loan.updated",
-                    "id": "evt_1744810323_partner_0",
+                    "id": "evt_3f1c2b9e-6a1d-4c7e-9f2b-1a2b3c4d5e6f",
                     "subscription_id": "webhook_5uNMts5hRr",
-                    "triggered_at": "2025-04-16T13:32:03.680615+00:00Z"
+                    "triggered_at": "2025-04-16T13:32:03.680615Z"
                   }
                 }
               ],

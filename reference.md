@@ -1520,6 +1520,571 @@ await client.Accounts.GetClientAccountAsync(
 </dl>
 </details>
 
+## Bank connections
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">ListClientBankConnectionLinksAsync</a>(ListClientBankConnectionLinksRequest { ... }) -> WithRawResponseTask&lt;IEnumerable&lt;BankConnectionLinkResponse&gt;&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The client's links, newest first; the url only while a link is pending. A finished link with duplicate_connection_id means the bank was already connected.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.ListClientBankConnectionLinksAsync(
+    new ListClientBankConnectionLinksRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListClientBankConnectionLinksRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">CreateClientBankConnectionLinkAsync</a>(CreateClientBankConnectionLinkRequest { ... }) -> WithRawResponseTask&lt;BankConnectionLinkResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a link to the bank connection flow for one of your clients, valid for 7 days. Show it in your app or send it by any channel; it opens in a new tab or window. List the client's connections first, so a broken one is refreshed instead of the same bank being connected again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.CreateClientBankConnectionLinkAsync(
+    new CreateClientBankConnectionLinkRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateClientBankConnectionLinkRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">ListClientBankConnectionsAsync</a>(ListClientBankConnectionsRequest { ... }) -> WithRawResponseTask&lt;IEnumerable&lt;BankConnectionPortalResponse&gt;&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The client's connected banks with status, current balances and whether a refresh is needed, removed ones included.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.ListClientBankConnectionsAsync(
+    new ListClientBankConnectionsRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListClientBankConnectionsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">CreateClientBankConnectionRefreshLinkAsync</a>(CreateClientBankConnectionRefreshLinkRequest { ... }) -> WithRawResponseTask&lt;BankConnectionLinkResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a link that repairs or renews the connection, or asks for data it does not share yet. Only when the connection's can_refresh is true.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.CreateClientBankConnectionRefreshLinkAsync(
+    new CreateClientBankConnectionRefreshLinkRequest
+    {
+        ClientId = "client_id",
+        ConnectionId = "connection_id",
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateClientBankConnectionRefreshLinkRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">ListClientBankReportsAsync</a>(ListClientBankReportsRequest { ... }) -> WithRawResponseTask&lt;IEnumerable&lt;BankReportPortalResponse&gt;&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reports built from the client's bank connections, newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.ListClientBankReportsAsync(
+    new ListClientBankReportsRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListClientBankReportsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">GetClientBankReportAsync</a>(GetClientBankReportRequest { ... }) -> WithRawResponseTask&lt;BankReportPortalResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One report with a temporary link to its PDF once it is ready.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.GetClientBankReportAsync(
+    new GetClientBankReportRequest { ClientId = "client_id", ReportId = "report_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetClientBankReportRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">GetClientBankInsightsAsync</a>(GetClientBankInsightsRequest { ... }) -> WithRawResponseTask&lt;BankInsightPortalResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Income, costs, affordability, monthly figures, balance, debt, risk markers, recurring payments and, for individuals, financial difficulty, calculated from the client's connected banks.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.GetClientBankInsightsAsync(
+    new GetClientBankInsightsRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `GetClientBankInsightsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">ListClientBankTransactionsAsync</a>(ListClientBankTransactionsRequest { ... }) -> WithRawResponseTask&lt;BankTransactionPageBankTransactionPortalResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The client's transactions, with totals per currency over every match. History a reconnect sent again is left out. Search with q=(description:contains:x||merchant_name:contains:x); money in or out with amount:gt:0 or amount:lt:0.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.ListClientBankTransactionsAsync(
+    new ListClientBankTransactionsRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListClientBankTransactionsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">ExportClientBankTransactionsAsync</a>(ExportClientBankTransactionsRequest { ... }) -> WithRawResponseTask&lt;string&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every transaction the filters match, as CSV. Each export is recorded for the client.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.ExportClientBankTransactionsAsync(
+    new ExportClientBankTransactionsRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ExportClientBankTransactionsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.BankConnections.<a href="/src/Voltaria/BankConnections/BankConnectionsClient.cs">ListClientBankBalanceSnapshotsAsync</a>(ListClientBankBalanceSnapshotsRequest { ... }) -> WithRawResponseTask&lt;PaginatedResponseBankBalanceSnapshotPortalResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The daily balance readings of the client's accounts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.BankConnections.ListClientBankBalanceSnapshotsAsync(
+    new ListClientBankBalanceSnapshotsRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `ListClientBankBalanceSnapshotsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Collections
 <details><summary><code>client.Collections.<a href="/src/Voltaria/Collections/CollectionsClient.cs">ListCollectionActionsAsync</a>(ListCollectionActionsRequest { ... }) -> WithRawResponseTask&lt;PaginatedResponseCollectionActionResponse&gt;</code></summary>
 <dl>
@@ -4825,6 +5390,295 @@ await client.Drawdowns.ListDrawdownChecklistsAsync(
 <dd>
 
 **request:** `ListDrawdownChecklistsRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Onboarding links
+<details><summary><code>client.OnboardingLinks.<a href="/src/Voltaria/OnboardingLinks/OnboardingLinksClient.cs">PartnerListClientOnboardingLinksAsync</a>(PartnerListClientOnboardingLinksRequest { ... }) -> WithRawResponseTask&lt;OnboardingLinkListResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve onboarding links created for one of your clients, newest first, together with counts per state.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OnboardingLinks.PartnerListClientOnboardingLinksAsync(
+    new PartnerListClientOnboardingLinksRequest { ClientId = "client_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PartnerListClientOnboardingLinksRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OnboardingLinks.<a href="/src/Voltaria/OnboardingLinks/OnboardingLinksClient.cs">PartnerCreateClientOnboardingLinkAsync</a>(OnboardingLinkCreatePayload { ... }) -> WithRawResponseTask&lt;OnboardingLinkCreateResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create a 30-day no-login onboarding link for one of your client's people, with or without sending the email. Cancels any existing open link for the same person.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OnboardingLinks.PartnerCreateClientOnboardingLinkAsync(
+    new OnboardingLinkCreatePayload
+    {
+        ClientId = "client_id",
+        Steps = new List<OnboardingLinkStepTypeEnum>()
+        {
+            OnboardingLinkStepTypeEnum.IdVerification,
+            OnboardingLinkStepTypeEnum.OpenBanking,
+        },
+    }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `OnboardingLinkCreatePayload` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OnboardingLinks.<a href="/src/Voltaria/OnboardingLinks/OnboardingLinksClient.cs">PartnerGetClientOnboardingLinkAsync</a>(PartnerGetClientOnboardingLinkRequest { ... }) -> WithRawResponseTask&lt;OnboardingLinkDetailResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Retrieve a single onboarding link with its full address, step states, and activity history newest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OnboardingLinks.PartnerGetClientOnboardingLinkAsync(
+    new PartnerGetClientOnboardingLinkRequest { ClientId = "client_id", LinkId = "link_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PartnerGetClientOnboardingLinkRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OnboardingLinks.<a href="/src/Voltaria/OnboardingLinks/OnboardingLinksClient.cs">PartnerCancelClientOnboardingLinkAsync</a>(PartnerCancelClientOnboardingLinkRequest { ... }) -> WithRawResponseTask&lt;OnboardingLinkDetailResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancel an open onboarding link so it can no longer be used.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OnboardingLinks.PartnerCancelClientOnboardingLinkAsync(
+    new PartnerCancelClientOnboardingLinkRequest { ClientId = "client_id", LinkId = "link_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PartnerCancelClientOnboardingLinkRequest` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.OnboardingLinks.<a href="/src/Voltaria/OnboardingLinks/OnboardingLinksClient.cs">PartnerRemindClientOnboardingLinkAsync</a>(PartnerRemindClientOnboardingLinkRequest { ... }) -> WithRawResponseTask&lt;OnboardingLinkDetailResponse&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Email the reminder template listing remaining open steps for an open link whose person has an email address.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```csharp
+await client.OnboardingLinks.PartnerRemindClientOnboardingLinkAsync(
+    new PartnerRemindClientOnboardingLinkRequest { ClientId = "client_id", LinkId = "link_id" }
+);
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `PartnerRemindClientOnboardingLinkRequest` 
     
 </dd>
 </dl>

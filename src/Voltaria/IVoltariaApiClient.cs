@@ -5,6 +5,7 @@ public partial interface IVoltariaApiClient
     public IClientsClient Clients { get; }
     public ISandboxClient Sandbox { get; }
     public IAccountsClient Accounts { get; }
+    public IBankConnectionsClient BankConnections { get; }
     public ICollectionsClient Collections { get; }
     public IDocumentsClient Documents { get; }
     public IInvestorsClient Investors { get; }
@@ -16,4 +17,5 @@ public partial interface IVoltariaApiClient
     public IRepaymentsClient Repayments { get; }
     public ITasksClient Tasks { get; }
     public IDrawdownsClient Drawdowns { get; }
+    public IOnboardingLinksClient OnboardingLinks { get; }
 }

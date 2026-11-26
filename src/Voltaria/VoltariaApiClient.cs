@@ -36,6 +36,7 @@ public partial class VoltariaApiClient : IVoltariaApiClient
         Clients = new ClientsClient(_client);
         Sandbox = new SandboxClient(_client);
         Accounts = new AccountsClient(_client);
+        BankConnections = new BankConnectionsClient(_client);
         Collections = new CollectionsClient(_client);
         Documents = new DocumentsClient(_client);
         Investors = new InvestorsClient(_client);
@@ -47,6 +48,7 @@ public partial class VoltariaApiClient : IVoltariaApiClient
         Repayments = new RepaymentsClient(_client);
         Tasks = new TasksClient(_client);
         Drawdowns = new DrawdownsClient(_client);
+        OnboardingLinks = new OnboardingLinksClient(_client);
     }
 
     public IClientsClient Clients { get; }
@@ -54,6 +56,8 @@ public partial class VoltariaApiClient : IVoltariaApiClient
     public ISandboxClient Sandbox { get; }
 
     public IAccountsClient Accounts { get; }
+
+    public IBankConnectionsClient BankConnections { get; }
 
     public ICollectionsClient Collections { get; }
 
@@ -76,4 +80,6 @@ public partial class VoltariaApiClient : IVoltariaApiClient
     public ITasksClient Tasks { get; }
 
     public IDrawdownsClient Drawdowns { get; }
+
+    public IOnboardingLinksClient OnboardingLinks { get; }
 }

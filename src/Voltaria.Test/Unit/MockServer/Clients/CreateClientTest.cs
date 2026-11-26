@@ -56,7 +56,9 @@ public class CreateClientTest : BaseMockServerTest
                 "data": {
                   "key": "value"
                 }
-              }
+              },
+              "has_client_portal": true,
+              "onboarding_links_count": 1
             }
             """;
 
@@ -125,7 +127,9 @@ public class CreateClientTest : BaseMockServerTest
               ],
               "data": {
                 "key": "value"
-              }
+              },
+              "has_client_portal": true,
+              "onboarding_links_count": 2
             }
             """;
 
